@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "VK Video Mirror",
+  "version": "1.0.0",
+  "description": "Отзеркаливает (горизонтально переворачивает) видео на сайте vkvideo.ru",
+  "permissions": ["storage"],
+  "host_permissions": ["https://vkvideo.ru/*", "https://*.vkvideo.ru/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://vkvideo.ru/*", "https://*.vkvideo.ru/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

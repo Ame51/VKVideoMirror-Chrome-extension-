@@ -1,0 +1,45 @@
+/* VK Video Mirror — стили */
+
+.vk-mirror-btn-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.vk-mirror-btn {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.15s ease, background 0.15s ease, transform 0.15s ease;
+  transform: scale(0.9);
+}
+
+.vk-mirror-btn:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.8);
+  transform: scale(1);
+}
+
+.vk-mirror-btn.vk-mirror-active {
+  opacity: 1;
+  background: #4680c2;
+  transform: scale(1);
+}
+
+.vk-mirror-btn svg {
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
