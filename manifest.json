@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "VK Video Mirror",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Отзеркаливает (горизонтально переворачивает) видео на сайте vkvideo.ru",
   "permissions": ["storage"],
   "host_permissions": ["https://vkvideo.ru/*", "https://*.vkvideo.ru/*"],
