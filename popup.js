@@ -1,7 +1,9 @@
 // VK Video Mirror — popup script
 const STORAGE_KEY = 'mirrorEnabled';
+const FILL_KEY = 'fillEnabled';
 
 const toggle = document.getElementById('toggle');
+const fillToggle = document.getElementById('fillToggle');
 const status = document.getElementById('status');
 
 function setStatus(enabled, onVkVideo) {
@@ -23,10 +25,16 @@ async function getActiveTabIsVkVideo() {
 
 async function init() {
   const onVkVideo = await getActiveTabIsVkVideo();
-  chrome.storage.local.get([STORAGE_KEY], (res) => {
+  chrome.storage.local.get([STORAGE_KEY, FILL_KEY], (res) => {
     const enabled = !!res[STORAGE_KEY];
     toggle.checked = enabled;
+    fillToggle.checked = res[FILL_KEY] !== false;
     setStatus(enabled, onVkVideo);
+  });
+
+  // Content script сам подхватит изменение через chrome.storage.onChanged.
+  fillToggle.addEventListener('change', () => {
+    chrome.storage.local.set({ [FILL_KEY]: fillToggle.checked });
   });
 
   toggle.addEventListener('change', () => {

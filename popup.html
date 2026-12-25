@@ -73,6 +73,15 @@
   input:checked + .slider::before {
     transform: translateX(18px);
   }
+  .row + .row {
+    margin-top: 8px;
+  }
+  .row small {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: #9aa0a6;
+  }
   .status {
     margin-top: 10px;
     font-size: 11px;
@@ -84,11 +93,18 @@
 <body>
   <div class="wrap">
     <h1>VK Video Mirror</h1>
-    <p class="hint">Горизонтально отзеркаливает видео на vkvideo.ru. Настройка общая для всех видео.</p>
+    <p class="hint">Настройки общие для всех видео на vkvideo.ru.</p>
     <div class="row">
       <span>Зеркалирование</span>
       <label class="switch">
         <input type="checkbox" id="toggle" />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="row">
+      <span>Без полос на 21:9<small>В полном экране убирает чёрные поля, картинку не режет</small></span>
+      <label class="switch">
+        <input type="checkbox" id="fillToggle" />
         <span class="slider"></span>
       </label>
     </div>
