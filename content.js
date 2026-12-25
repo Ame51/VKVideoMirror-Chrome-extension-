@@ -121,12 +121,12 @@
     });
 
     wrap.appendChild(btn);
-    getOverlayRoot().appendChild(wrap);
 
     const styleObserver = attachMirrorGuard(video);
 
     const entry = { wrap, btn, styleObserver, video };
     registry.set(video, entry);
+    placeButton(entry);
     applyButtonState(entry, mirrorEnabled);
     enforceMirror(video);
 
@@ -158,15 +158,30 @@
     requestAnimationFrame(tick);
   }
 
+  // Аналог container.contains(node), который видит и сквозь shadow DOM:
+  // плеер VK лежит в shadow root, и обычный contains() его не находит.
+  function isInside(node, container) {
+    for (let n = node; n; n = n.parentNode || n.host) {
+      if (n === container) return true;
+    }
+    return false;
+  }
+
   // Полноэкранный режим: fixed-элементы вне fullscreen-элемента не рисуются
-  // поверх него, поэтому переносим кнопку внутрь fullscreen-элемента и обратно.
+  // поверх него, поэтому кнопку развёрнутого видео переносим внутрь
+  // fullscreen-элемента. Остальные кнопки (у <video>-превью в карточках
+  // рекомендаций) остаются в общем слое — иначе они просвечивали бы сквозь
+  // развёрнутое видео.
+  function placeButton(entry) {
+    const fs = document.fullscreenElement;
+    const target = fs && isInside(entry.video, fs) ? fs : getOverlayRoot();
+    if (entry.wrap.parentElement !== target) {
+      target.appendChild(entry.wrap);
+    }
+  }
+
   document.addEventListener('fullscreenchange', () => {
-    const target = document.fullscreenElement || getOverlayRoot();
-    registry.forEach((entry) => {
-      if (entry.wrap.parentElement !== target) {
-        target.appendChild(entry.wrap);
-      }
-    });
+    registry.forEach(placeButton);
   });
 
   // Рекурсивный обход обычного DOM + открытых shadow root'ов.
